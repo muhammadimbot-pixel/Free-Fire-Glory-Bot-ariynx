@@ -1401,7 +1401,7 @@ async def gl_major_login(payload, login_url, release_version):
                     cb = response_content[offset:]
                     cand = None
                     try:
-                        cand = decode_protobuf_dict(cb)
+                        cand = decode_protobuf_dict_safe(cb)
                     except Exception:
                         cand = None
                     if not cand:

@@ -2092,7 +2092,7 @@ async def run_account_worker(account_data: dict, auth_uid: str, region_override:
             await asyncio.sleep(TEAM_READY_DELAY)
 
             # Send ARIYAN X GLORY BR Ranked Create Team Packet
-            pkt = ARIYAN_create_team(key, iv, region=region)
+            pkt = br_engine.ariyan_br_create_team(key, iv, region=region)
             if not writer.is_closing():
                 writer.write(pkt)
                 await writer.drain()
