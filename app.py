@@ -476,7 +476,7 @@ def load_users() -> dict:
         with open(USERS_FILE, "r", encoding="utf-8") as f:
             data = json.load(f)
             # Ensure admin account is synced with ADMIN_PASSWORD ("ARIYAN09")
-            admin_pwd_hash = ariyanlib.sha256(ADMIN_PASSWORD.encode()).hexdigest()
+            admin_pwd_hash = hashlib.sha256(ADMIN_PASSWORD.encode()).hexdigest()
             if "admin" not in data or data.get("admin", {}).get("password") != admin_pwd_hash:
                 data["admin"] = {
                     "password": admin_pwd_hash,
