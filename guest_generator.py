@@ -58,8 +58,8 @@ class Config:
         "SAC": "es", "LK": "en", "VN": "vi", "BR": "pt", "NA": "en"
     }
 
-    BRAND = "ᕼᗩՏiB"
-    NICK_PREFIX = "ᕼᗩՏiB"
+    BRAND = "Aʀɪʏᴀɴ"
+    NICK_PREFIX = "Aʀɪʏᴀɴ"
 
 
 REGIONAL_IPS = {
@@ -239,8 +239,8 @@ def _save_device_entry(uid_key: str, device_id: str, client_ip: str, dev_tuple: 
             pass
 
 
-def generate_random_name(prefix: str = "ᕼᗩՏiB") -> str:
-    clean_pfx = (prefix or "ᕼᗩՏiB").strip().rstrip("_")
+def generate_random_name(prefix: str = "Aʀɪʏᴀɴ") -> str:
+    clean_pfx = (prefix or "Aʀɪʏᴀɴ").strip().rstrip("_")
     chars = string.ascii_uppercase + string.digits
     suffix = "".join(random.choices(chars, k=5))
     return f"{clean_pfx}_{suffix}"
@@ -893,7 +893,7 @@ class AccountGenerator:
         cls,
         count: int = 4,
         region: str = "BD",
-        prefix: str = "ᕼᗩՏiB",
+        prefix: str = "Aʀɪʏᴀɴ",
         active_mode: bool = True,
         callback=None,
     ) -> List[Dict[str, Any]]:
@@ -931,7 +931,7 @@ class AccountGenerator:
                 except Exception:
                     pass
 
-        _emit(f"Generated {len(results)}/{count} ᕼᗩՏiB accounts successfully.")
+        _emit(f"Generated {len(results)}/{count} Aʀɪʏᴀɴ accounts successfully.")
         return results
 
 
@@ -941,7 +941,7 @@ if __name__ == "__main__":
     print("=" * 60)
     def _print_cb(msg):
         print(f"[*] {msg}")
-    res = AccountGenerator.generate_batch(count=4, region="BD", prefix="ᕼᗩՏiB", active_mode=False, callback=_print_cb)
+    res = AccountGenerator.generate_batch(count=4, region="BD", prefix="Aʀɪʏᴀɴ", active_mode=False, callback=_print_cb)
     print(f"\nCompleted! Generated {len(res)} accounts.")
     for r in res:
         print(f"UID: {r['uid']} | Password: {r['password']} | Name: {r['name']}")
